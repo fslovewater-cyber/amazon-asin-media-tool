@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amazon ASIN Media Tool</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <form id="scrape-form" class="control-panel">
+          <div class="brand-row">
+            <div>
+              <h1>Amazon ASIN Media Tool</h1>
+              <p>抓取商品橱窗图、A+ 图和视频素材</p>
+            </div>
+            <span id="status-pill" class="status-pill">Idle</span>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>ASIN</span>
+              <input id="asin" name="asin" value="B0CWH57Q9F" autocomplete="off" maxlength="10" required>
+            </label>
+            <label>
+              <span>站点</span>
+              <select id="site" name="site">
+                <option value="us">US</option>
+                <option value="uk">UK</option>
+                <option value="de">DE</option>
+                <option value="fr">FR</option>
+                <option value="it">IT</option>
+                <option value="es">ES</option>
+                <option value="ca">CA</option>
+                <option value="jp">JP</option>
+              </select>
+            </label>
+            <label>
+              <span>视频清晰度</span>
+              <select id="video-quality" name="videoQuality">
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+                <option value="1080">1080p</option>
+                <option value="highest">Highest</option>
+              </select>
+            </label>
+            <button id="submit-button" type="submit">开始抓取</button>
+          </div>
+        </form>
+
+        <section class="summary-grid">
+          <div class="metric">
+            <span>橱窗图</span>
+            <strong id="gallery-count">0</strong>
+          </div>
+          <div class="metric">
+            <span>A+ 图</span>
+            <strong id="aplus-count">0</strong>
+          </div>
+          <div class="metric">
+            <span>视频</span>
+            <strong id="video-count">0</strong>
+          </div>
+          <div class="metric wide">
+            <span>输出目录</span>
+            <strong id="output-path">-</strong>
+          </div>
+        </section>
+
+        <section class="tabs" aria-label="结果视图">
+          <button class="tab active" data-tab="gallery" type="button">橱窗图</button>
+          <button class="tab" data-tab="aplus" type="button">A+ 图</button>
+          <button class="tab" data-tab="videos" type="button">视频</button>
+          <button class="tab" data-tab="logs" type="button">日志</button>
+        </section>
+
+        <section id="gallery-panel" class="result-panel active"></section>
+        <section id="aplus-panel" class="result-panel"></section>
+        <section id="videos-panel" class="result-panel"></section>
+        <section id="logs-panel" class="result-panel">
+          <pre id="logs"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
